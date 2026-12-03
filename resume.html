@@ -32,14 +32,14 @@ layout: default
         {% assign xps = site.prof_exp | where: "recent", true | reverse %}
         {% for exp in xps %}
         <div class="uk-tile {% cycle "uk-tile-primary", "uk-tile-secondary" %} uk-preserve-color uk-padding">
-            <div class="uk-light">
+            <div class="uk-light print-unwrap">
                 <h1>{{ exp.title }}</h1>
-                <p>{{ exp.date | date: "%B %Y" }} &mdash; {% if exp.end_date %}{{ exp.end_date | date: "%B %Y" }}{% else
+                <p class="no-break-after">{{ exp.date | date: "%B %Y" }} &mdash; {% if exp.end_date %}{{ exp.end_date | date: "%B %Y" }}{% else
                     %}Current{% endif %}
                 </p>
             </div>
-            <div class="uk-card uk-card-default">
-                <div class="uk-card-body">
+            <div class="uk-card uk-card-default print-unwrap">
+                <div class="uk-card-body print-unwrap">
                     <p>{{ exp.content }}</p>
                 </div>
                 <div class="uk-card-footer no-break">
@@ -71,7 +71,7 @@ layout: default
             {% for language in site.data.languages %}
             {% assign rem = forloop.index | modulo: 2 %}
             <div
-                class="uk-tile {% if rem == 1 %} uk-tile-default {% else %} uk-tile-muted {% endif %} uk-padding-small">
+                class="uk-tile {% if rem == 1 %} uk-tile-default {% else %} uk-tile-muted {% endif %} uk-padding-small  no-break">
                 <div class="uk-flex uk-flex-middle">
                     <span class="uk-text-lead">{{ language.name }}</span>
                     <span class="uk-label uk-margin-left">{{ language.level }}</span>
@@ -125,7 +125,7 @@ layout: default
                 </div>
             </div>
         </div>
-        <div class="uk-tile uk-tile-secondary uk-preserve-color" style="break-before: page;">
+        <div class="uk-tile uk-tile-secondary uk-preserve-color">
             <div class="uk-light">
                 <h2>Others</h2>
             </div>

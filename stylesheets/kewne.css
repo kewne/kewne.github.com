@@ -1,5 +1,5 @@
 .no-break {
-    break-inside: avoid-page;
+    break-inside: avoid;
 }
 
 .no-break-after {
@@ -21,6 +21,22 @@
     .uk-sticky-placeholder:has(+ .print-hidden) {
         /* hide these elements when printing */
         display: none !important;
+    }
+
+    .print-unwrap {
+        display: contents;
+    }
+
+    .uk-card-body.print-unwrap > * {
+        margin-inline: 30px;
+    }
+
+    .uk-card-body.print-unwrap > p:empty:first-child + * {
+        margin-top: 12px;
+    }
+
+    .uk-card-body.print-unwrap + .uk-card-footer {
+        margin-top: 12px;
     }
 
     #cv-photo {
@@ -58,6 +74,10 @@
     .uk-heading-medium, .uk-heading-small, .uk-heading-xlarge,
     h1, h2, h3, h4, h5, h6 {
         margin-bottom: 8px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: avoid;
+        break-after: avoid;
     }
 
     * + .uk-h1, * + .uk-h2, * + .uk-h3, * + .uk-h4, * + .uk-h5, * + .uk-h6,
@@ -70,6 +90,14 @@
     .uk-list:not(.uk-list-collapse) > * > ul,
     .uk-list:not(.uk-list-collapse) > :nth-child(n+2) {
         margin-top: 4px;
+    }
+
+    .uk-section,
+    .uk-tile,
+    .uk-card-body:not(.print-unwrap),
+    .uk-card-header,
+    .uk-card-footer {
+        display: block;
     }
 
     .uk-section,
