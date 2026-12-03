@@ -1,6 +1,7 @@
 ---
 title: Resume
 layout: default
+permalink: /resume
 ---
 <div class="print-hidden">
     <ul class="uk-list">
@@ -20,14 +21,14 @@ layout: default
         <p>kewne@protonmail.com</p>
     </div>
     <div class="uk-flex uk-flex-column uk-flex-middle uk-text-center">
-        <a id="resume-qr" class="uk-display-block" href="{{ site.url }}{{ page.url }}" aria-label="Resume URL QR code"></a>
-        <a class="uk-margin-small-top uk-text-small uk-link-reset" href="{{ site.url }}{{ page.url }}">{{ site.url }}{{ page.url }}</a>
+        <a id="resume-qr" class="uk-display-block" href="{{ page.url | absolute_url }}" aria-label="Resume URL QR code"></a>
+        <a class="uk-margin-small-top uk-text-small uk-link-reset" href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
     (function () {
-        var url = "{{ site.url }}{{ page.url }}";
+        var url = "{{ page.url | absolute_url }}";
         var qr = qrcode(0, "M");
         qr.addData(url);
         qr.make();
