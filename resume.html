@@ -14,10 +14,29 @@ layout: default
         </button></li>
     </ul>
 </div>
-<div class="print-only">
-    <h1>João Cabrita</h1>
-    <p>kewne@protonmail.com</p>
+<div class="print-only uk-flex uk-flex-between uk-flex-middle">
+    <div>
+        <h1>João Cabrita</h1>
+        <p>kewne@protonmail.com</p>
+    </div>
+    <div class="uk-flex uk-flex-column uk-flex-middle uk-text-center">
+        <a id="resume-qr" class="uk-display-block" href="{{ site.url }}{{ page.url }}" aria-label="Resume URL QR code"></a>
+        <a class="uk-margin-small-top uk-text-small uk-link-reset" href="{{ site.url }}{{ page.url }}">{{ site.url }}{{ page.url }}</a>
+    </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+    (function () {
+        var url = "{{ site.url }}{{ page.url }}";
+        var qr = qrcode(0, "M");
+        qr.addData(url);
+        qr.make();
+        var container = document.getElementById("resume-qr");
+        if (container) {
+            container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: false });
+        }
+    })();
+</script>
 <hr />
 <div class="uk-container-xsmall" uk-scrollspy="cls:uk-animation-fade; target: > .uk-section > div; repeat: true">
     <div class="uk-tile uk-padding-small uk-overlay uk-overlay-default print-hidden" uk-sticky>
