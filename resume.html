@@ -42,7 +42,7 @@ layout: default
                 <div class="uk-card-body">
                     <p>{{ exp.content }}</p>
                 </div>
-                <div class="uk-card-footer">
+                <div class="uk-card-footer no-break">
                     <h3>Technologies Used</h3>
                     <div class="uk-flex uk-flex-center uk-flex-wrap uk-flex-wrap-around uk-child-width-auto@s" uk-margin>
                         {% for t in exp.tech %}
@@ -143,7 +143,7 @@ layout: default
         {% for talk in talks %}
         {% assign rem = forloop.index | modulo: 2 %}
         <div id="{{talk.title | slugify}}"
-            class="uk-tile {% if rem == 1 %} uk-tile-primary {% else %} uk-tile-secondary {% endif %} uk-preserve-color">
+            class="uk-tile {% if rem == 1 %} uk-tile-primary {% else %} uk-tile-secondary {% endif %} uk-preserve-color no-break">
             <div class="uk-panel uk-light uk-margin-medium">
                 <h1>{{ talk.title }}</h1>
                 <p class="uk-text-meta">{{talk.venue}} &mdash; {{ talk.date | date: "%d %B %Y" }}</p>

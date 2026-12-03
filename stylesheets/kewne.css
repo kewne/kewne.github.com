@@ -8,10 +8,6 @@
     position: relative;
 }
 
-ul {
-    break-inside: avoid-page;
-}
-
 @media print {
     .print-hidden,
     .uk-sticky-placeholder:has(+ .print-hidden) {
